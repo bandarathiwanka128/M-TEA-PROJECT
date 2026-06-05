@@ -7,12 +7,154 @@
 pip install matplotlib
 ```
 
-### **STEP 2: Run Main Test Suite**
+### **STEP 2: Choose Your Interface**
+
+#### Option A: 🖥️ **GUI Dashboard (Recommended)**
+```bash
+python ui.py
+```
+✅ Beautiful interactive control panel with buttons for all operations
+
+#### Option B: 🖥️ **Command-Line Tests**
 ```bash
 python main.py
 ```
+✅ Runs all 6 tests automatically with text output
 
-That's it! The script will automatically run all 6 steps and generate results.
+#### Option C: 🚀 **Launcher Menu**
+```bash
+python launcher.py
+```
+✅ Interactive menu to choose between UI and CLI
+
+---
+
+## 🖥️ GUI DASHBOARD FEATURES
+
+### Three Easy Tabs:
+
+**Tab 1: 🔐 Encryption**
+- Input plaintext and key
+- Encrypt with TEA or M-TEA
+- Decrypt ciphertexts
+- See results instantly
+
+**Tab 2: 📊 Tests**
+- Run individual security tests
+- Run all tests at once
+- Real-time status updates
+- Results displayed live
+
+---
+
+## 🖥️ GUI DASHBOARD - Complete Guide
+
+### **Starting the UI**
+```bash
+python ui.py
+```
+
+### **UI Layout Overview**
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  M-TEA Encryption Dashboard                      [Tabs Below]│
+├──────────────────────────────────────────────────────────────┤
+│                                                               │
+│  [🔐 Encryption] [📊 Tests] [📈 Results & Graphs]            │
+│                                                               │
+│  ┌───────────────────────┬───────────────────────────────┐   │
+│  │  📝 Input Section     │    🔘 Actions                 │   │
+│  │                       │                               │   │
+│  │  Plaintext (Hex)      │  [🔐 Encrypt TEA]             │   │
+│  │  ┌─────────────────┐  │  [🔐 Encrypt M-TEA]           │   │
+│  │  │0x11111111,0x... │  │  [🔓 Decrypt TEA]             │   │
+│  │  └─────────────────┘  │  [🔓 Decrypt M-TEA]           │   │
+│  │                       │  [Clear]                      │   │
+│  │  Key (Hex)            │                               │   │
+│  │  ┌─────────────────┐  │  Output:                      │   │
+│  │  │['0xa56babcd'... │  │  ┌───────────────────────┐    │   │
+│  │  └─────────────────┘  │  │ ✅ TEA Ciphertext:    │    │   │
+│  │                       │  │ 0xb2f282da, 0xe01b... │    │   │
+│  │                       │  │                       │    │   │
+│  │                       │  └───────────────────────┘    │   │
+│  └───────────────────────┴───────────────────────────────┘   │
+│                                                               │
+└──────────────────────────────────────────────────────────────┘
+```
+
+### **Tab 1: 🔐 Encryption**
+- **Input Section**: Enter plaintext and key in hex format
+- **Action Buttons**: 
+  - 🔐 Encrypt with TEA
+  - 🔐 Encrypt with M-TEA
+  - 🔓 Decrypt with TEA
+  - 🔓 Decrypt with M-TEA
+- **Output Box**: Shows ciphertext/plaintext results
+
+### **Tab 2: 📊 Tests**
+- **Left Panel**: Test buttons
+  - 📈 Run Avalanche Test (1000 trials)
+  - 📊 Run Differential Test (32 rounds)
+  - ⏱️ Run Throughput Test (100K iterations)
+  - 🔑 Run Equivalent Key Test (10K samples)
+  - 🚀 Run All Tests
+- **Middle Panel**: Status updates during tests
+- **Right Panel**: Results displayed in real-time
+
+### **Tab 3: 📈 Results & Graphs**
+- **Buttons**: View saved graphs
+  - 📊 View Avalanche Graph
+  - 📈 View Differential Graph
+  - ⏱️ View Throughput Graph
+- **Summary**: Project overview and expected results
+
+---
+
+## 📋 Input Format Guide
+
+### Plaintext Format
+```
+Single value:  0x11111111, 0x22222222
+Two 32-bit numbers separated by comma
+```
+
+### Key Format
+```
+['0xa56babcd', '0xffff', '0x12345678', '0x87654321']
+Four 32-bit hex values in a list or just comma-separated
+```
+
+### Examples
+```
+Plaintext: 0x11111111, 0x22222222
+Key: 0xa56babcd, 0xffff, 0x12345678, 0x87654321
+
+OR
+
+Key: ['0xa56babcd', '0xffff', '0x12345678', '0x87654321']
+```
+
+---
+
+## 🧪 Running Tests from UI
+
+### Individual Test (Example: Avalanche)
+1. Open `📊 Tests` tab
+2. Click `📈 Run Avalanche Test`
+3. Wait for status: ✅ Avalanche test complete!
+4. View results in Results panel
+5. Find graph at `results/avalanche.png`
+
+### Run All Tests
+1. Open `📊 Tests` tab
+2. Click `🚀 Run All Tests`
+3. Each test runs sequentially
+4. Status updates in real-time
+5. All results displayed
+6. All graphs generated
+
+---
 
 ---
 
@@ -112,6 +254,10 @@ M-TEA-PROJECT/
 │   ├── mtea.py              → Modified TEA with better key schedule
 │   └── key_schedule.py      → M-TEA key generation
 │
+├── User Interfaces
+│   ├── ui.py                → 🖥️ GUI Dashboard (Tkinter) ⭐
+│   └── launcher.py          → 🚀 Interactive launcher menu
+│
 ├── Tests
 │   ├── avalanche_test.py    → Avalanche effect measurement
 │   ├── differential_test.py → Differential propagation analysis
@@ -121,7 +267,7 @@ M-TEA-PROJECT/
 ├── Utilities
 │   ├── test_vectors.py      → Test data (keys, plaintexts)
 │   ├── graphs.py            → Plotting functions
-│   └── main.py              → Main test orchestrator ⭐
+│   └── main.py              → Command-line test orchestrator
 │
 ├── Output
 │   ├── results/
@@ -155,6 +301,27 @@ M-TEA-PROJECT/
 ## ⚡ QUICK COMMANDS
 
 ### Run Everything
+```bash
+# GUI Dashboard (RECOMMENDED)
+python ui.py
+
+# OR Command-Line Tests
+python main.py
+
+# OR Interactive Launcher
+python launcher.py
+```
+
+### GUI Dashboard
+```bash
+python ui.py
+```
+Then use the tabs to:
+- Encrypt/decrypt data
+- Run individual tests
+- View results and graphs
+
+### Run All Tests (CLI)
 ```bash
 python main.py
 ```
@@ -320,18 +487,38 @@ Testing for equivalent keys...
 
 ## �🐛 Troubleshooting
 
+### UI Won't Launch
+```
+Error: "ModuleNotFoundError: No module named 'tkinter'"
+```
+**Solution**: Tkinter is usually built-in with Python. If missing:
+- Windows: Reinstall Python with tkinter checkbox
+- Linux: `sudo apt-get install python3-tk`
+- Mac: `brew install python-tk`
+
 ### ImportError: No module named 'matplotlib'
 ```bash
 pip install matplotlib
 ```
 
-### FileNotFoundError: results/ directory not found
-Run `main.py` first - it creates the directory automatically.
+### UI Freezes During Test
+✓ **Normal behavior** - tests take time
+- Don't close the window
+- Status updates show progress
+- UI responds after test completes
+
+### Graph Files Not Found
+Run the tests first to generate graphs:
+```bash
+python main.py
+# OR use UI → Tests → Run All Tests
+```
+Then check `results/` folder for PNG files.
 
 ### Results don't look right?
 - Check `test_vectors.py` - verify test keys and plaintexts
-- Increase `trials` parameter in `main.py` for more data
-- Check `avalanche_test.py` and `differential_test.py` functions
+- Increase `trials` parameter in functions
+- Make sure all files are in correct directory
 
 ---
 
@@ -391,3 +578,55 @@ M-TEA,1200000
 ---
 
 **Happy Testing! 🚀**
+
+---
+
+## 🎨 GUI DASHBOARD - Quick Start
+
+### **Launch the Dashboard**
+```bash
+python ui.py
+```
+
+### **What You Can Do**
+
+#### 🔐 **Encryption Tab**
+```
+1. Enter plaintext: 0x11111111, 0x22222222
+2. Enter key: 0xa56babcd, 0xffff, 0x12345678, 0x87654321
+3. Click "Encrypt with TEA" or "Encrypt with M-TEA"
+4. See instant results in output box
+5. Click "Decrypt" to verify
+```
+
+#### 📊 **Tests Tab**
+```
+1. Click "🚀 Run All Tests" or individual test buttons
+2. Watch status updates in real-time
+3. Results appear in Results panel
+4. Graphs auto-generate in results/ folder
+```
+
+#### 📈 **Results & Graphs Tab**
+```
+1. View project summary
+2. Click "View Avalanche Graph" to see PNG
+3. Click "View Differential Graph" for propagation analysis
+4. Click "View Throughput Graph" for speed comparison
+```
+
+---
+
+## 🚀 Using the Launcher
+
+### **Interactive Menu**
+```bash
+python launcher.py
+```
+Menu options:
+- `1` → Launch GUI Dashboard (✅ Recommended)
+- `2` → Run CLI Tests
+- `3` → Open Results Folder
+- `4` → Exit
+
+---

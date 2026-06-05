@@ -1,0 +1,125 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                                                                    ║
+║              🎯 M-TEA PROJECT - QUICK REFERENCE CARD              ║
+║                                                                    ║
+╚════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 LAUNCH COMMANDS:
+
+  GUI Dashboard (Recommended):
+  $ python ui.py
+
+  Interactive Menu:
+  $ python launcher.py
+
+  Command-Line Tests:
+  $ python main.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🖥️  GUI DASHBOARD USAGE:
+
+  Tab 1️⃣  - 🔐 ENCRYPTION
+  ├─ Enter plaintext (hex)
+  ├─ Enter key (4 × 32-bit hex values)
+  ├─ Click encrypt/decrypt button
+  └─ See results instantly
+
+  Tab 2️⃣  - 📊 TESTS
+  ├─ Click individual test buttons
+  ├─ Or click "🚀 Run All Tests"
+  ├─ Watch status updates
+  └─ View results as they complete
+
+  Tab 3️⃣  - 📈 RESULTS & GRAPHS
+  ├─ View project summary
+  ├─ Click buttons to open graphs
+  └─ Analyze visualizations
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 DEFAULT TEST VALUES:
+
+  Plaintext:  0x11111111, 0x22222222
+  Key:        0xa56babcd, 0xffff, 0x12345678, 0x87654321
+
+  (These are already loaded in the UI)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 WHAT EACH TEST MEASURES:
+
+  Avalanche Effect
+  ├─ How much output changes when plaintext bit flips
+  ├─ Ideal: ~50% (32 out of 64 bits)
+  └─ Higher = better diffusion
+
+  Differential Propagation
+  ├─ How input differences spread through rounds
+  ├─ Ideal: Rapid spread to many bits
+  └─ Better = faster complete diffusion
+
+  Throughput
+  ├─ Speed measured in encryptions/second
+  ├─ Unit: ops/sec
+  └─ Trade-off: security vs performance
+
+  Equivalent Keys
+  ├─ How many different keys produce same output
+  ├─ Ideal: ZERO
+  └─ Goal: Full key space utilization
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 OUTPUT FILES (Auto-Generated):
+
+  results/
+  ├─ avalanche.csv      ← CSV data
+  ├─ avalanche.png      ← Graph
+  ├─ differential.csv   ← CSV data
+  ├─ differential.png   ← Graph
+  ├─ throughput.csv     ← CSV data
+  └─ throughput.png     ← Graph
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 TROUBLESHOOTING:
+
+  Problem: "No module named 'tkinter'"
+  Solution: Reinstall Python with tkinter checkbox
+
+  Problem: "ModuleNotFoundError: matplotlib"
+  Solution: pip install matplotlib
+
+  Problem: "UI is slow/freezing"
+  Solution: Normal during tests - UI responds after completion
+
+  Problem: "Graph files not found"
+  Solution: Run tests first (plots are generated during tests)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 FULL DOCUMENTATION:
+
+  README.md      ← Complete project guide
+  UI_GUIDE.md    ← Detailed UI documentation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💾 YOUR PROJECT IS ON GITHUB:
+
+  Repository: https://github.com/bandarathiwanka128/M-TEA-PROJECT
+  Status: ✅ Pushed and ready
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ READY TO START?
+
+  1. Open PowerShell/Terminal
+  2. Navigate to project folder: cd d:\M-TEA-PROJECT
+  3. Run: python ui.py
+  4. Enjoy! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
